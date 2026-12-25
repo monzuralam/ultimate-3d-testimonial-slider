@@ -8,9 +8,10 @@ import { __ } from '@wordpress/i18n';
 
 /**
  * @param {Object} props
- * @param {string} props.videoId YouTube video ID, or ''.
+ * @param {string} props.videoId   YouTube video ID, or ''.
+ * @param {string} props.className Spacing classes ( default: top margin ).
  */
-const VideoEmbed = ( { videoId } ) => {
+const VideoEmbed = ( { videoId, className = 'uts:mt-6' } ) => {
 	const [ playing, setPlaying ] = useState( false );
 	const title = __(
 		'Watch: set up your testimonial slider in a few minutes',
@@ -35,7 +36,7 @@ const VideoEmbed = ( { videoId } ) => {
 				</p>
 				<p className="uts:m-0 uts:max-w-md uts:text-white/80">
 					{ __(
-						'A short walkthrough of adding testimonials and placing the slider. Until then, the "How to use" guide below covers every step.',
+						'A short walkthrough of adding testimonials and placing the slider. Until then, the Tutorials tab covers every step.',
 						'ultimate-3d-testimonial-slider'
 					) }
 				</p>
@@ -78,7 +79,9 @@ const VideoEmbed = ( { videoId } ) => {
 	}
 
 	return (
-		<div className="uts:mt-6 uts:aspect-video uts:w-full uts:max-w-4xl uts:overflow-hidden uts:rounded-lg uts:bg-gray-900">
+		<div
+			className={ `${ className } uts:aspect-video uts:w-full uts:max-w-4xl uts:overflow-hidden uts:rounded-lg uts:bg-gray-900` }
+		>
 			{ content }
 		</div>
 	);

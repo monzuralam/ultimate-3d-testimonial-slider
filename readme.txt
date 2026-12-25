@@ -5,8 +5,8 @@ License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl.html
 Tags: 3d-slider, testimonial, slider-testimonial, carousel, grid testimonial
 Requires at least: 5.8
-Tested up to: 7.1
-Stable tag: 1.1.0
+Tested up to: 7.2
+Stable tag: 1.1.1
 Requires PHP: 5.6
 
 Show client testimonials as a 3D slider, grid, list, masonry or scrolling ticker. Build sliders visually and place them with one shortcode.
@@ -19,7 +19,7 @@ https://youtu.be/KzOUthyMGew
 
 ### Features
 
-* Quick to set up, with a Getting Started guide, a live preview and a setup checklist
+* Quick to set up: the Getting Started page has a setup checklist, a video tour, a live preview, step-by-step tutorials and an FAQ
 * Shortcode Builder: design and save sliders with a live preview, then place them with `[uts id="5"]`
 * Five layouts: 3D slider, grid, list, masonry and ticker (an endless scrolling row)
 * Seven slider effects: 3D coverflow, slide, fade, cards, 3D cube, flip and creative
@@ -167,6 +167,10 @@ Edit a testimonial and choose 1 to 5 stars under "Star rating" in the "Client Ad
 
 Eight: classic (the original card), modern, speech bubble, elegant, glass (frosted, with its own gradient backdrop), dark (for dark sections), split (an accent panel with the photo on top) and soft tint (a light tint of your accent color with a quote badge). Choose one in the Shortcode Builder or the settings (Style tab), or use `card_style`, for example `[uts card_style="elegant"]`.
 
+= How do I make it match my theme? =
+
+Use the Style tab in the settings for the card style, colors and corner radius. For more, target `.ucs-container` and `.ucs-item` in your theme's custom CSS.
+
 = Does loop work with only a few testimonials? =
 
 Yes. With only a few testimonials, the slider repeats them so it can keep going round, and the dots still show one per testimonial.
@@ -200,6 +204,11 @@ Please visit the plugin support forum on WordPress.org.
 9. Testimonials list with photo, position & company, rating and order columns.
 
 == Changelog ==
+
+= 1.1.1 =
+* **New:** Step-by-step tutorials on the Getting Started page: adding testimonials, categories, placing the shortcode, the Shortcode Builder, settings, ratings and card styles, and troubleshooting
+* **New:** FAQ and What's New tabs on the Getting Started page
+* **Improvement:** Redesigned Getting Started page, with tabs, your setup progress, a video tour and a live preview
 
 = 1.1.0 =
 * **New:** Shortcode Builder: design sliders with a live preview, save them (or keep them as drafts) and place them with `[uts id="5"]`; duplicate, trash and "Where is this used?"

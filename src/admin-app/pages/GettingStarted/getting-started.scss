@@ -1,0 +1,1949 @@
+/*--------------------------------------------------------------
+// Getting Started page
+--------------------------------------------------------------*/
+$gs-ink: #0f172a;
+$gs-text: #475569;
+$gs-muted: #7c869a;
+$gs-border: #e4e8f0;
+$gs-soft: #f6f8fb;
+$gs-blue: #2271b1;
+$gs-indigo: #4f46e5;
+$gs-tint: #e9f1fa;
+$gs-green: #12b76a;
+$gs-radius: 14px;
+$gs-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.06);
+$gs-shadow-hover: 0 14px 30px -14px rgba(15, 23, 42, 0.25);
+$gs-font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
+$gs-serif: georgia, "Iowan Old Style", "Times New Roman", serif;
+
+// The app wrapper drops its margins so the hero can run edge to edge.
+.wrap.uts-app--full {
+	margin: 0;
+}
+
+.uts-gs {
+	font-family: $gs-font;
+	color: $gs-text;
+	-webkit-font-smoothing: antialiased;
+
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+	}
+
+	h1,
+	h2,
+	h3 {
+		font-family: $gs-font;
+	}
+
+	h2,
+	h3 {
+		color: $gs-ink;
+	}
+
+	a {
+		text-decoration: none;
+
+		&:focus {
+			box-shadow: none;
+		}
+
+		&:focus-visible {
+			outline: 2px solid $gs-blue;
+			outline-offset: 2px;
+		}
+	}
+
+	button {
+		font-family: inherit;
+	}
+
+	.uts-gs-icon {
+		display: block;
+		flex-shrink: 0;
+	}
+
+	code {
+		font-size: 0.92em;
+	}
+}
+
+/*--------------------------------------------------------------
+// Hero
+--------------------------------------------------------------*/
+.uts-gs-hero {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	margin-left: -20px;
+	padding: 64px 32px 72px;
+	text-align: center;
+	background:
+		radial-gradient(45% 70% at 30% 10%, rgba(34, 113, 177, 0.4) 0%, rgba(34, 113, 177, 0) 70%),
+		radial-gradient(45% 70% at 72% 18%, rgba(99, 102, 241, 0.32) 0%, rgba(99, 102, 241, 0) 70%),
+		radial-gradient(70% 70% at 50% 120%, rgba(56, 132, 255, 0.35) 0%, rgba(56, 132, 255, 0) 72%),
+		linear-gradient(178deg, #071026 0%, #0d1c48 58%, #132a6b 100%);
+
+	&__grid {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background-image:
+			linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+		background-size: 44px 44px;
+		-webkit-mask-image: radial-gradient(60% 70% at 50% 35%, #000 20%, transparent 75%);
+		mask-image: radial-gradient(60% 70% at 50% 35%, #000 20%, transparent 75%);
+	}
+
+	&__glow {
+		position: absolute;
+		z-index: -1;
+		left: 50%;
+		top: 28%;
+		width: 380px;
+		height: 380px;
+		transform: translate(-50%, -50%);
+		border-radius: 50%;
+		background: rgba(56, 120, 255, 0.25);
+		filter: blur(90px);
+	}
+
+	&__inner {
+		max-width: 800px;
+		margin: 0 auto;
+	}
+
+	&__hello {
+		display: inline-block;
+		margin-bottom: 18px;
+		padding: 6px 14px;
+		border-radius: 999px;
+		font-size: 13px;
+		font-weight: 500;
+		color: #d6e3ff;
+		background: rgba(255, 255, 255, 0.07);
+		border: 1px solid rgba(214, 227, 255, 0.22);
+	}
+
+	h1 {
+		margin: 0;
+		padding: 0;
+		color: #fff;
+		font-size: 42px;
+		line-height: 1.12;
+		font-weight: 600;
+		letter-spacing: -0.03em;
+	}
+
+	&__accent {
+		display: block;
+		margin-top: 6px;
+		font-family: $gs-serif;
+		font-style: italic;
+		font-weight: 400;
+		letter-spacing: -0.01em;
+		background: linear-gradient(90deg, #9cc5ff 0%, #c7b8ff 100%);
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+	}
+
+	p {
+		margin: 18px auto 0;
+		max-width: 560px;
+		font-size: 16px;
+		line-height: 1.6;
+		color: #b9c6e4;
+	}
+
+	&__actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 12px;
+		margin-top: 30px;
+	}
+}
+
+.uts-gs-cta {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 15px 28px;
+	border-radius: 999px;
+	font-size: 15px;
+	font-weight: 600;
+	color: #fff !important;
+	background: linear-gradient(90deg, #2a7fd0 0%, $gs-indigo 100%);
+	border: 1px solid rgba(255, 255, 255, 0.18);
+	box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.2), 0 12px 30px -10px rgba(79, 70, 229, 0.85);
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+	&:hover {
+		transform: translateY(-1px);
+		box-shadow: 0 0 0 6px rgba(79, 70, 229, 0.24), 0 16px 34px -10px rgba(79, 70, 229, 0.95);
+	}
+}
+
+.uts-gs-cta-ghost {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 15px 24px;
+	border-radius: 999px;
+	border: 1px solid rgba(214, 227, 255, 0.35);
+	background: rgba(255, 255, 255, 0.06);
+	color: #e6edff;
+	font-size: 15px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background 0.15s ease, border-color 0.15s ease;
+
+	&:hover {
+		background: rgba(255, 255, 255, 0.12);
+		border-color: rgba(214, 227, 255, 0.6);
+	}
+
+	&:focus-visible {
+		outline: 2px solid #9cc5ff;
+		outline-offset: 2px;
+	}
+}
+
+// 3D coverflow of testimonial cards: the plugin's signature effect.
+.uts-gs-coverflow {
+	position: relative;
+	height: 176px;
+	margin: 44px auto 0;
+	max-width: 760px;
+	perspective: 900px;
+
+	&__card {
+		position: absolute;
+		top: 0;
+		left: 50%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 10px;
+		width: 168px;
+		height: 168px;
+		margin-left: -84px;
+		padding: 18px 16px;
+		border-radius: 16px;
+		background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.07) 100%);
+		border: 1px solid rgba(255, 255, 255, 0.22);
+		box-shadow: 0 20px 40px -20px rgba(0, 0, 0, 0.6);
+		-webkit-backdrop-filter: blur(6px);
+		backdrop-filter: blur(6px);
+
+		&.is-pos-0 {
+			transform: translateX(-280px) translateZ(-180px) rotateY(42deg);
+			opacity: 0.45;
+		}
+
+		&.is-pos-1 {
+			transform: translateX(-150px) translateZ(-80px) rotateY(34deg);
+			opacity: 0.75;
+		}
+
+		&.is-pos-2 {
+			z-index: 2;
+			background: #fff;
+			border-color: #fff;
+			animation: uts-gs-float 5s ease-in-out infinite;
+
+			.uts-gs-art__lines i {
+				background: #dbe3ef;
+			}
+
+			.uts-gs-coverflow__name {
+				background: $gs-ink;
+			}
+		}
+
+		&.is-pos-3 {
+			transform: translateX(150px) translateZ(-80px) rotateY(-34deg);
+			opacity: 0.75;
+		}
+
+		&.is-pos-4 {
+			transform: translateX(280px) translateZ(-180px) rotateY(-42deg);
+			opacity: 0.45;
+		}
+
+		.uts-gs-art__lines {
+			width: 100%;
+
+			i {
+				margin: 0 auto;
+				background: rgba(255, 255, 255, 0.35);
+			}
+		}
+	}
+
+	&__avatar {
+		width: 38px;
+		height: 38px;
+		border-radius: 50%;
+		background: linear-gradient(135deg, #7fb2ff, #8b7cf6);
+		box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
+	}
+
+	&__name {
+		width: 60px;
+		height: 6px;
+		margin-top: auto;
+		border-radius: 3px;
+		background: rgba(255, 255, 255, 0.6);
+	}
+}
+
+@keyframes uts-gs-float {
+
+	50% {
+		transform: translateY(-6px);
+	}
+}
+
+/*--------------------------------------------------------------
+// Tabs
+--------------------------------------------------------------*/
+.uts-gs-tabs-wrap {
+	position: sticky;
+	top: 42px;
+	z-index: 20;
+	display: flex;
+	justify-content: center;
+	margin-top: -27px;
+	padding: 0 16px;
+	pointer-events: none;
+}
+
+.uts-gs-tabs {
+	display: inline-flex;
+	gap: 4px;
+	padding: 5px;
+	border-radius: 999px;
+	background: #fff;
+	border: 1px solid $gs-border;
+	box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.28);
+	pointer-events: auto;
+
+	button {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 10px 18px;
+		border: 0;
+		border-radius: 999px;
+		background: transparent;
+		color: $gs-text;
+		font-size: 14px;
+		font-weight: 500;
+		cursor: pointer;
+		transition: background 0.15s ease, color 0.15s ease;
+
+		&:hover {
+			color: $gs-ink;
+			background: $gs-soft;
+		}
+
+		&:focus-visible {
+			outline: 2px solid $gs-blue;
+			outline-offset: 2px;
+		}
+
+		&.is-active {
+			color: #fff;
+			background: $gs-ink;
+		}
+	}
+}
+
+/*--------------------------------------------------------------
+// Layout and shared parts
+--------------------------------------------------------------*/
+.uts-gs-body {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 40px 12px 8px;
+}
+
+.uts-gs-section {
+	margin-bottom: 56px;
+}
+
+.uts-gs-narrow {
+	max-width: 800px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.uts-gs-panel {
+	padding: 44px 32px;
+	border-radius: 20px;
+	border: 1px solid $gs-border;
+	background:
+		radial-gradient(60% 80% at 100% 100%, rgba(79, 70, 229, 0.06) 0%, rgba(79, 70, 229, 0) 70%),
+		#fff;
+}
+
+.uts-gs-heading {
+	margin-bottom: 28px;
+	text-align: center;
+
+	h2 {
+		margin: 0;
+		font-size: 26px;
+		line-height: 1.25;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+	}
+
+	p {
+		margin: 8px 0 0;
+		font-size: 15px;
+		color: $gs-muted;
+	}
+}
+
+.uts-gs-card {
+	display: block;
+	background: #fff;
+	border: 1px solid $gs-border;
+	border-radius: $gs-radius;
+	box-shadow: $gs-shadow;
+	color: inherit;
+
+	&.is-link {
+		cursor: pointer;
+		transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+
+		&:hover {
+			transform: translateY(-2px);
+			border-color: #d3dae6;
+			box-shadow: $gs-shadow-hover;
+
+			.uts-gs-corner {
+				color: #fff;
+				background: $gs-ink;
+			}
+		}
+	}
+
+	&__top {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		margin-bottom: 14px;
+	}
+}
+
+.uts-gs-chip {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	color: $gs-blue;
+	background: $gs-tint;
+
+	.uts-gs-icon {
+		width: 22px;
+		height: 22px;
+	}
+
+	&--amber {
+		color: #b45309;
+		background: #fff4e0;
+	}
+
+	&--violet {
+		color: #6d28d9;
+		background: #f1ebff;
+	}
+
+	&--dark {
+		color: #fff;
+		background: $gs-ink;
+	}
+}
+
+.uts-gs-corner {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	color: $gs-muted;
+	background: $gs-soft;
+	transition: background 0.18s ease, color 0.18s ease;
+}
+
+.uts-gs-meta {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	font-weight: 500;
+	color: $gs-muted;
+}
+
+.uts-gs-eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: $gs-blue;
+}
+
+// Label on screen, shown inside tutorial text.
+.uts-gs-ui {
+	display: inline-block;
+	padding: 0 7px;
+	border-radius: 5px;
+	font-size: 0.92em;
+	font-weight: 600;
+	line-height: 1.6;
+	color: $gs-ink;
+	background: #eff2f7;
+	border: 1px solid #dfe4ec;
+	white-space: nowrap;
+}
+
+.uts-gs-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 11px 18px;
+	border-radius: 10px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #fff !important;
+	background: $gs-blue;
+	transition: background 0.15s ease;
+
+	&:hover {
+		background: #135e96;
+	}
+}
+
+/*--------------------------------------------------------------
+// Setup progress
+--------------------------------------------------------------*/
+.uts-gs-setup {
+	display: grid;
+	grid-template-columns: 260px minmax(0, 1fr);
+	overflow: hidden;
+
+	&__summary {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding: 32px 24px;
+		text-align: center;
+		background:
+			radial-gradient(80% 80% at 50% 0%, rgba(34, 113, 177, 0.1) 0%, rgba(34, 113, 177, 0) 70%),
+			$gs-soft;
+		border-right: 1px solid $gs-border;
+
+		h2 {
+			margin: 18px 0 6px;
+			font-size: 18px;
+			font-weight: 600;
+		}
+
+		p {
+			margin: 0;
+			font-size: 13px;
+			color: $gs-muted;
+		}
+	}
+
+	&__list {
+		margin: 0;
+		padding: 8px 24px;
+		list-style: none;
+
+		li {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 8px 16px;
+			margin: 0;
+			padding: 16px 0;
+			border-top: 1px solid $gs-border;
+
+			&:first-child {
+				border-top: 0;
+			}
+
+			&.is-done .uts-gs-setup__status {
+				color: #fff;
+				background: $gs-green;
+				border-color: $gs-green;
+			}
+		}
+	}
+
+	&__status {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 34px;
+		height: 34px;
+		border-radius: 50%;
+		color: $gs-muted;
+		background: #fff;
+		border: 1px solid $gs-border;
+	}
+
+	&__text {
+		flex: 1;
+		min-width: 200px;
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		font-size: 14px;
+
+		strong {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 8px;
+			color: $gs-ink;
+		}
+
+		> span {
+			color: $gs-muted;
+		}
+	}
+
+	&__action {
+		padding: 8px 14px;
+		border-radius: 8px;
+		font-size: 13px;
+		font-weight: 600;
+		color: $gs-ink !important;
+		background: #fff;
+		border: 1px solid $gs-border;
+		transition: background 0.15s ease, border-color 0.15s ease;
+
+		&:hover {
+			background: $gs-soft;
+			border-color: #cfd6e2;
+		}
+
+		&.is-primary {
+			color: #fff !important;
+			background: $gs-blue;
+			border-color: $gs-blue;
+
+			&:hover {
+				background: #135e96;
+			}
+		}
+	}
+}
+
+.uts-gs-ring {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 112px;
+	height: 112px;
+	border-radius: 50%;
+	background: conic-gradient($gs-green var(--uts-gs-progress, 0%), #e3e8f0 0);
+
+	span {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 88px;
+		height: 88px;
+		border-radius: 50%;
+		background: #fff;
+	}
+
+	strong {
+		font-size: 24px;
+		font-weight: 600;
+		color: $gs-ink;
+	}
+}
+
+.uts-gs-done {
+	padding: 1px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	color: #067647;
+	background: #ecfdf3;
+}
+
+/*--------------------------------------------------------------
+// Video tour
+--------------------------------------------------------------*/
+.uts-gs-video {
+	display: grid;
+	grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+	gap: 32px;
+	align-items: center;
+	padding: 20px;
+
+	&__text {
+		padding-right: 12px;
+
+		h2 {
+			margin: 10px 0 8px;
+			font-size: 22px;
+			line-height: 1.3;
+			font-weight: 600;
+			letter-spacing: -0.02em;
+		}
+
+		p {
+			margin: 0 0 16px;
+			font-size: 15px;
+			line-height: 1.6;
+		}
+
+		ul {
+			margin: 0;
+		}
+
+		li {
+			display: flex;
+			align-items: center;
+			gap: 10px;
+			margin: 0 0 10px;
+			font-size: 14px;
+			color: $gs-ink;
+
+			.uts-gs-icon {
+				padding: 3px;
+				width: 20px;
+				height: 20px;
+				border-radius: 50%;
+				color: #fff;
+				background: $gs-green;
+			}
+		}
+	}
+}
+
+/*--------------------------------------------------------------
+// Live preview
+--------------------------------------------------------------*/
+.uts-gs-preview {
+	padding: 20px 24px 24px;
+}
+
+.uts-gs-segmented {
+	display: flex;
+	width: max-content;
+	max-width: 100%;
+	margin: 0 auto 20px;
+	padding: 4px;
+	gap: 2px;
+	overflow-x: auto;
+	border-radius: 999px;
+	background: $gs-soft;
+	border: 1px solid $gs-border;
+
+	button {
+		padding: 7px 18px;
+		border: 0;
+		border-radius: 999px;
+		background: transparent;
+		color: $gs-text;
+		font-size: 13px;
+		font-weight: 500;
+		cursor: pointer;
+
+		&:hover {
+			color: $gs-ink;
+		}
+
+		&:focus-visible {
+			outline: 2px solid $gs-blue;
+			outline-offset: 1px;
+		}
+
+		&.is-active {
+			color: #fff;
+			background: $gs-blue;
+		}
+	}
+}
+
+.uts-gs-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 14px;
+	padding: 40px 24px;
+	text-align: center;
+	border: 1px dashed #cfd6e2;
+	border-radius: 12px;
+	background: $gs-soft;
+
+	p {
+		margin: 0;
+		font-size: 15px;
+		color: $gs-muted;
+	}
+}
+
+/*--------------------------------------------------------------
+// Tutorial tiles and Tutorials tab
+--------------------------------------------------------------*/
+.uts-gs-tutorial-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.uts-gs-tile {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	width: 100%;
+	padding: 16px 18px;
+	text-align: left;
+
+	&__text {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		min-width: 0;
+
+		small {
+			font-size: 11px;
+			font-weight: 600;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			color: $gs-blue;
+		}
+
+		strong {
+			font-size: 14px;
+			line-height: 1.4;
+			color: $gs-ink;
+		}
+
+		.uts-gs-meta {
+			margin-top: 2px;
+		}
+	}
+}
+
+.uts-gs-tutorials {
+	display: grid;
+	grid-template-columns: 300px minmax(0, 1fr);
+	gap: 24px;
+	align-items: start;
+}
+
+.uts-gs-tutorial-nav {
+	position: sticky;
+	top: 110px;
+	padding: 8px;
+
+	button {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		width: 100%;
+		padding: 12px;
+		border: 0;
+		border-radius: 10px;
+		background: transparent;
+		text-align: left;
+		cursor: pointer;
+		transition: background 0.15s ease;
+
+		&:hover {
+			background: $gs-soft;
+		}
+
+		&:focus-visible {
+			outline: 2px solid $gs-blue;
+			outline-offset: -2px;
+		}
+
+		&.is-active {
+			background: $gs-tint;
+
+			.uts-gs-tutorial-nav__num {
+				color: #fff;
+				background: $gs-blue;
+				border-color: $gs-blue;
+			}
+
+			strong {
+				color: $gs-blue;
+			}
+		}
+	}
+
+	&__num {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		font-size: 13px;
+		font-weight: 600;
+		color: $gs-text;
+		background: #fff;
+		border: 1px solid $gs-border;
+	}
+
+	&__text {
+		display: flex;
+		flex-direction: column;
+		gap: 1px;
+
+		strong {
+			font-size: 14px;
+			line-height: 1.35;
+			color: $gs-ink;
+		}
+
+		small {
+			font-size: 12px;
+			color: $gs-muted;
+		}
+	}
+}
+
+.uts-gs-tutorial {
+	padding: 32px;
+	animation: uts-gs-fade 0.25s ease;
+
+	&__head {
+
+		h3 {
+			margin: 10px 0 6px;
+			font-size: 24px;
+			line-height: 1.25;
+			font-weight: 600;
+			letter-spacing: -0.02em;
+		}
+
+		p {
+			margin: 0;
+			font-size: 15px;
+			line-height: 1.6;
+		}
+	}
+
+	&__art {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin: 24px 0 28px;
+		padding: 28px 16px;
+		border-radius: 12px;
+		border: 1px solid #edf0f5;
+		background:
+			radial-gradient(70% 90% at 50% 0%, rgba(34, 113, 177, 0.12) 0%, rgba(34, 113, 177, 0) 70%),
+			$gs-soft;
+	}
+
+	&__steps {
+		margin: 0;
+		list-style: none;
+
+		li {
+			position: relative;
+			display: flex;
+			gap: 16px;
+			margin: 0;
+			padding-bottom: 22px;
+
+			// Line linking the step numbers.
+			&::before {
+				content: "";
+				position: absolute;
+				left: 15px;
+				top: 34px;
+				bottom: 2px;
+				width: 2px;
+				background: $gs-border;
+			}
+
+			&:last-child {
+				padding-bottom: 0;
+
+				&::before {
+					display: none;
+				}
+			}
+
+			> div {
+				flex: 1;
+				min-width: 0;
+			}
+		}
+
+		strong {
+			display: block;
+			margin-top: 5px;
+			font-size: 15px;
+			color: $gs-ink;
+		}
+
+		p {
+			margin: 4px 0 0;
+			font-size: 14px;
+			line-height: 1.7;
+		}
+	}
+
+	&__num {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 32px;
+		height: 32px;
+		border-radius: 50%;
+		font-size: 14px;
+		font-weight: 600;
+		color: $gs-blue;
+		background: $gs-tint;
+		border: 1px solid #cfe0f2;
+	}
+
+	&__code {
+		margin-top: 24px;
+
+		p {
+			margin: 0 0 8px;
+			font-size: 14px;
+		}
+
+		pre {
+			margin: 0;
+			padding: 14px 16px;
+			overflow-x: auto;
+			border-radius: 10px;
+			color: #e2e8f0;
+			background: $gs-ink;
+		}
+
+		code {
+			padding: 0;
+			color: inherit;
+			background: none;
+		}
+	}
+
+	&__foot {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		margin-top: 28px;
+		padding-top: 24px;
+		border-top: 1px solid $gs-border;
+	}
+}
+
+@keyframes uts-gs-fade {
+
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.uts-gs-tip {
+	display: flex;
+	gap: 12px;
+	margin-top: 28px;
+	padding: 16px 18px;
+	border-radius: 12px;
+	color: #1e3a8a;
+	background: #f1f6fe;
+	border: 1px solid #d6e4f8;
+
+	.uts-gs-icon {
+		margin-top: 2px;
+		color: $gs-blue;
+	}
+
+	p {
+		margin: 0;
+		font-size: 14px;
+		line-height: 1.6;
+	}
+
+	strong {
+		color: $gs-ink;
+	}
+}
+
+.uts-gs-next {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 2px;
+	padding: 8px 12px;
+	border: 0;
+	border-radius: 10px;
+	background: transparent;
+	text-align: right;
+	cursor: pointer;
+
+	small {
+		font-size: 12px;
+		color: $gs-muted;
+	}
+
+	span {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		font-size: 14px;
+		font-weight: 600;
+		color: $gs-blue;
+	}
+
+	.uts-gs-icon {
+		transition: transform 0.15s ease;
+	}
+
+	&:hover {
+		background: $gs-soft;
+
+		.uts-gs-icon {
+			transform: translateX(3px);
+		}
+	}
+
+	&:focus-visible {
+		outline: 2px solid $gs-blue;
+		outline-offset: 2px;
+	}
+}
+
+/*--------------------------------------------------------------
+// Illustrations
+--------------------------------------------------------------*/
+.uts-gs-art {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	width: 100%;
+	max-width: 340px;
+	padding: 14px;
+	border-radius: 12px;
+	background: #fff;
+	border: 1px solid $gs-border;
+	box-shadow: 0 14px 30px -18px rgba(15, 23, 42, 0.4);
+	font-size: 12px;
+	color: $gs-ink;
+
+	&__row {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		padding: 8px 10px;
+		border-radius: 8px;
+		background: $gs-soft;
+	}
+
+	&__avatar {
+		flex-shrink: 0;
+		width: 30px;
+		height: 30px;
+		border-radius: 50%;
+		background: linear-gradient(135deg, #7fb2ff, #8b7cf6);
+	}
+
+	&__text {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+
+		small {
+			color: $gs-muted;
+		}
+	}
+
+	&__stars {
+		display: inline-flex;
+		gap: 2px;
+		color: #d6dbe4;
+
+		.is-on {
+			color: #f5b301;
+			fill: currentcolor;
+		}
+	}
+
+	&__lines {
+		display: flex;
+		flex-direction: column;
+		gap: 5px;
+
+		i {
+			display: block;
+			height: 5px;
+			border-radius: 3px;
+			background: #e2e7ef;
+
+			&:last-child {
+				width: 70%;
+			}
+		}
+
+		&.is-short i {
+			width: 80%;
+
+			&:last-child {
+				width: 50%;
+			}
+		}
+	}
+
+	&__button {
+		align-self: flex-end;
+		padding: 5px 14px;
+		border-radius: 6px;
+		font-weight: 600;
+		color: #fff;
+		background: $gs-blue;
+	}
+
+	&__chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+
+		span {
+			display: inline-flex;
+			align-items: center;
+			gap: 4px;
+			padding: 4px 10px;
+			border-radius: 999px;
+			border: 1px solid $gs-border;
+			background: #fff;
+
+			&.is-on {
+				color: #fff;
+				background: $gs-blue;
+				border-color: $gs-blue;
+			}
+		}
+	}
+
+	&__code {
+		align-self: flex-start;
+		padding: 5px 9px;
+		border-radius: 6px;
+		color: #e2e8f0;
+		background: $gs-ink;
+		font-size: 11px;
+	}
+
+	&__field {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		padding: 7px 10px;
+		border-radius: 8px;
+		border: 1px solid $gs-border;
+
+		small {
+			font-size: 10px;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+			color: $gs-muted;
+		}
+	}
+
+	&__actions {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	&__tabs {
+		display: flex;
+		gap: 4px;
+		border-bottom: 1px solid $gs-border;
+
+		span {
+			padding: 4px 8px 7px;
+			color: $gs-muted;
+
+			&.is-on {
+				color: $gs-blue;
+				box-shadow: inset 0 -2px 0 $gs-blue;
+			}
+		}
+	}
+
+	&__toggle {
+		width: 26px;
+		height: 15px;
+		padding: 2px;
+		border-radius: 999px;
+		background: #cfd6e2;
+
+		i {
+			display: block;
+			width: 11px;
+			height: 11px;
+			border-radius: 50%;
+			background: #fff;
+		}
+
+		&.is-on {
+			background: $gs-blue;
+
+			i {
+				transform: translateX(11px);
+			}
+		}
+	}
+
+	&--page {
+
+		.uts-gs-art__heading {
+			width: 45%;
+			height: 8px;
+			border-radius: 4px;
+			background: $gs-ink;
+		}
+	}
+
+	&__slot {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 8px;
+		padding: 16px;
+		border-radius: 8px;
+		color: $gs-blue;
+		border: 1.5px dashed #9cbfe0;
+		background: $gs-tint;
+		font-weight: 600;
+	}
+
+	&--styles {
+		flex-direction: row;
+		gap: 8px;
+		background: $gs-soft;
+	}
+
+	&__mini {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 7px;
+		padding: 12px 8px;
+		border-radius: 10px;
+		background: #fff;
+		border: 1px solid $gs-border;
+
+		.uts-gs-art__lines {
+			width: 100%;
+
+			i {
+				margin: 0 auto;
+			}
+		}
+
+		&.is-glass {
+			background: linear-gradient(135deg, rgba(127, 178, 255, 0.35), rgba(139, 124, 246, 0.35));
+			border-color: rgba(255, 255, 255, 0.8);
+
+			.uts-gs-art__lines i {
+				background: rgba(255, 255, 255, 0.85);
+			}
+		}
+
+		&.is-dark {
+			background: $gs-ink;
+			border-color: $gs-ink;
+
+			.uts-gs-art__lines i {
+				background: rgba(255, 255, 255, 0.25);
+			}
+		}
+	}
+
+	&__check {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		padding: 8px 10px;
+		border-radius: 8px;
+		font-weight: 500;
+
+		&.is-ok {
+			color: #067647;
+			background: #ecfdf3;
+		}
+
+		&.is-warn {
+			color: #b54708;
+			background: #fffaeb;
+		}
+
+		code {
+			padding: 0;
+			font-size: 11px;
+			color: inherit;
+			background: none;
+		}
+	}
+}
+
+/*--------------------------------------------------------------
+// Shortcodes tab
+--------------------------------------------------------------*/
+.uts-gs-levels {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.uts-gs-level {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 22px;
+	font-size: 14px;
+	line-height: 1.55;
+
+	.uts-gs-chip {
+		margin-bottom: 8px;
+	}
+
+	strong {
+		font-size: 16px;
+		color: $gs-ink;
+	}
+
+	// Arrow to the next level.
+	&:not(:last-child)::after {
+		content: "→";
+		position: absolute;
+		top: 50%;
+		right: -14px;
+		z-index: 1;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 24px;
+		height: 24px;
+		margin-top: -12px;
+		border-radius: 50%;
+		font-size: 13px;
+		color: $gs-muted;
+		background: #fff;
+		border: 1px solid $gs-border;
+	}
+
+	&__num {
+		position: absolute;
+		top: 18px;
+		right: 18px;
+		font-size: 12px;
+		font-weight: 600;
+		color: $gs-muted;
+	}
+}
+
+.uts-gs-basic {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin-top: 16px;
+	padding: 20px 24px;
+	background:
+		radial-gradient(70% 120% at 0% 0%, rgba(34, 113, 177, 0.1) 0%, rgba(34, 113, 177, 0) 70%),
+		#fff;
+
+	> div {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		font-size: 14px;
+	}
+
+	strong {
+		font-size: 16px;
+		color: $gs-ink;
+	}
+}
+
+.uts-gs-examples {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.uts-gs-example {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 16px;
+	font-size: 13px;
+	color: $gs-muted;
+}
+
+.uts-gs-table {
+	overflow-x: auto;
+
+	table {
+		width: 100%;
+		min-width: 560px;
+		border-collapse: collapse;
+		font-size: 14px;
+	}
+
+	th {
+		padding: 14px 20px;
+		text-align: left;
+		font-size: 12px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: $gs-muted;
+		background: $gs-soft;
+		border-bottom: 1px solid $gs-border;
+	}
+
+	td {
+		padding: 12px 20px;
+		vertical-align: top;
+		border-bottom: 1px solid #eef1f6;
+	}
+
+	tr:last-child td {
+		border-bottom: 0;
+	}
+
+	td:first-child code {
+		color: $gs-blue;
+		background: $gs-tint;
+	}
+
+	code {
+		padding: 2px 6px;
+		border-radius: 5px;
+		background: #eff2f7;
+	}
+}
+
+/*--------------------------------------------------------------
+// Help cards and review banner
+--------------------------------------------------------------*/
+.uts-gs-help {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 16px;
+
+	&__card {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		width: 100%;
+		padding: 20px;
+		text-align: left;
+		font-size: 14px;
+		line-height: 1.5;
+
+		strong {
+			font-size: 15px;
+			color: $gs-ink;
+		}
+
+		> span:last-of-type {
+			color: $gs-muted;
+		}
+	}
+}
+
+.uts-gs-review {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	margin-bottom: 24px;
+	padding: 24px 28px;
+	border-radius: $gs-radius;
+	border: 1px solid #f3e3bf;
+	background: #fffbf2;
+
+	> div {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		font-size: 14px;
+	}
+
+	strong {
+		font-size: 16px;
+		color: $gs-ink;
+	}
+
+	&__btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		padding: 10px 18px;
+		border-radius: 10px;
+		font-size: 14px;
+		font-weight: 600;
+		color: #9a5b00 !important;
+		background: #fff;
+		border: 1px solid #ecd3a0;
+		transition: background 0.15s ease;
+
+		&:hover {
+			background: #fff4dd;
+		}
+	}
+}
+
+.uts-gs-stars {
+	display: flex;
+	gap: 3px;
+	margin-bottom: 6px;
+	color: #f5b301;
+
+	.uts-gs-icon {
+		fill: currentcolor;
+	}
+}
+
+/*--------------------------------------------------------------
+// FAQ
+--------------------------------------------------------------*/
+.uts-gs-accordion {
+	padding: 4px 0;
+
+	&__item {
+		border-top: 1px solid $gs-border;
+
+		&:first-child {
+			border-top: 0;
+		}
+
+		h3 {
+			margin: 0;
+		}
+
+		button {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+			width: 100%;
+			padding: 18px 24px;
+			border: 0;
+			background: transparent;
+			text-align: left;
+			font-size: 15px;
+			font-weight: 600;
+			line-height: 1.45;
+			color: $gs-ink;
+			cursor: pointer;
+
+			&:hover {
+				color: $gs-blue;
+			}
+
+			&:focus-visible {
+				outline: 2px solid $gs-blue;
+				outline-offset: -2px;
+				border-radius: 8px;
+			}
+
+			.uts-gs-icon {
+				color: $gs-muted;
+				transition: transform 0.2s ease;
+			}
+		}
+
+		&.is-open button .uts-gs-icon {
+			transform: rotate(180deg);
+		}
+	}
+
+	&__body {
+		padding: 0 24px 20px;
+
+		p {
+			margin: 0;
+			font-size: 14px;
+			line-height: 1.7;
+		}
+	}
+}
+
+.uts-gs-after {
+	margin: 20px 0 0;
+	text-align: center;
+	font-size: 14px;
+	color: $gs-muted;
+
+	a {
+		font-weight: 600;
+		color: $gs-blue;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+}
+
+/*--------------------------------------------------------------
+// What's new
+--------------------------------------------------------------*/
+.uts-gs-release {
+	display: grid;
+	grid-template-columns: 140px 1fr;
+	gap: 20px;
+	padding: 24px;
+	border-top: 1px solid $gs-border;
+
+	&:first-child {
+		border-top: 0;
+	}
+
+	ul {
+		margin: 0;
+	}
+
+	li {
+		display: flex;
+		align-items: flex-start;
+		gap: 12px;
+		margin: 0 0 12px;
+		font-size: 14px;
+		line-height: 1.6;
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	&__meta {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		height: 24px;
+
+		strong {
+			font-size: 15px;
+			color: $gs-ink;
+		}
+	}
+}
+
+.uts-gs-installed {
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: 11px;
+	font-weight: 600;
+	color: #067647;
+	background: #ecfdf3;
+	border: 1px solid #abefc6;
+}
+
+.uts-gs-badge {
+	flex-shrink: 0;
+	min-width: 74px;
+	margin-top: 1px;
+	padding: 2px 0;
+	border-radius: 6px;
+	font-size: 11px;
+	font-weight: 600;
+	text-align: center;
+	border: 1px solid transparent;
+
+	&--new {
+		color: $gs-blue;
+		background: $gs-tint;
+		border-color: #cfe0f2;
+	}
+
+	&--improved {
+		color: #5b21b6;
+		background: #f3eeff;
+		border-color: #e0d3ff;
+	}
+
+	&--removed {
+		color: #475569;
+		background: #f1f5f9;
+		border-color: #e2e8f0;
+	}
+
+	&--fix {
+		color: #a15c00;
+		background: #fff6e5;
+		border-color: #f6dfb2;
+	}
+}
+
+/*--------------------------------------------------------------
+// Responsive
+--------------------------------------------------------------*/
+@media (max-width: 1100px) {
+
+	.uts-gs-help {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.uts-gs-tutorial-grid,
+	.uts-gs-examples {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.uts-gs-tutorials {
+		grid-template-columns: 240px minmax(0, 1fr);
+	}
+
+	.uts-gs-video {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 960px) {
+
+	.uts-gs-tutorial-grid,
+	.uts-gs-tutorials,
+	.uts-gs-levels {
+		grid-template-columns: 1fr;
+	}
+
+	.uts-gs-level:not(:last-child)::after {
+		display: none;
+	}
+
+	.uts-gs-setup {
+		grid-template-columns: 1fr;
+
+		&__summary {
+			border-right: 0;
+			border-bottom: 1px solid $gs-border;
+		}
+	}
+
+	.uts-gs-tutorial-nav {
+		position: static;
+	}
+
+	.uts-gs-tutorial {
+		padding: 24px 20px;
+	}
+
+	.uts-gs-coverflow__card {
+
+		&.is-pos-0,
+		&.is-pos-4 {
+			display: none;
+		}
+	}
+}
+
+@media (max-width: 782px) {
+
+	.uts-gs-hero {
+		margin-left: -10px;
+		padding: 48px 20px 64px;
+
+		h1 {
+			font-size: 30px;
+		}
+	}
+
+	.uts-gs-tabs-wrap {
+		top: 46px;
+	}
+
+	.uts-gs-tabs {
+		max-width: 100%;
+		overflow-x: auto;
+
+		button {
+			padding: 9px 12px;
+			white-space: nowrap;
+		}
+	}
+
+	.uts-gs-body {
+		padding: 32px 0 8px;
+	}
+
+	.uts-gs-panel {
+		padding: 32px 16px;
+	}
+
+	.uts-gs-release {
+		grid-template-columns: 1fr;
+		gap: 12px;
+	}
+}
+
+@media (max-width: 600px) {
+
+	.uts-gs-tabs-wrap {
+		top: 0;
+	}
+
+	.uts-gs-help,
+	.uts-gs-examples {
+		grid-template-columns: 1fr;
+	}
+
+	.uts-gs-tabs button .uts-gs-icon,
+	.uts-gs-coverflow {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.uts-gs *,
+	.uts-gs *::before,
+	.uts-gs *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}

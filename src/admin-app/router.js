@@ -17,7 +17,7 @@ const BASE = 'edit.php';
  * Read the route from a URL's query string.
  *
  * @param {string} search location.search.
- * @return {{page: string, view: string, id: number}} Route.
+ * @return {{page: string, view: string, id: number, tab: string, guide: string}} Route.
  */
 export const parseRoute = ( search ) => {
 	const params = new window.URLSearchParams( search );
@@ -29,7 +29,12 @@ export const parseRoute = ( search ) => {
 		view = 'list';
 	}
 
-	return { page, view, id };
+	// Getting Started: open section ( &tab= ) and tutorial ( &guide= ).
+	const isGettingStarted = 'uts-getting-started' === page;
+	const tab = isGettingStarted ? params.get( 'tab' ) || '' : '';
+	const guide = isGettingStarted ? params.get( 'guide' ) || '' : '';
+
+	return { page, view, id, tab, guide };
 };
 
 /**
@@ -48,6 +53,13 @@ export const routeUrl = ( route ) => {
 		params.set( 'view', route.view );
 		if ( route.id ) {
 			params.set( 'id', String( route.id ) );
+		}
+	}
+
+	if ( 'uts-getting-started' === route.page && route.tab ) {
+		params.set( 'tab', route.tab );
+		if ( route.guide ) {
+			params.set( 'guide', route.guide );
 		}
 	}
 

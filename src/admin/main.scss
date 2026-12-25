@@ -7,27 +7,6 @@
 	}
 }
 
-/* Getting Started: native-looking accordion markers. */
-.uts-guide summary {
-	list-style: none;
-
-	&::-webkit-details-marker {
-		display: none;
-	}
-
-	&::after {
-		content: "\f347";
-		font-family: dashicons, sans-serif;
-		margin-left: auto;
-		color: #646970;
-		transition: transform 0.2s;
-	}
-}
-
-.uts-guide details[open] > summary::after {
-	transform: rotate(180deg);
-}
-
 /* Testimonials list: Photo column. */
 .wp-list-table {
 
@@ -65,25 +44,6 @@
 .uts-metabox-rating {
 	margin: 16px 0 0;
 }
-
-/* Getting Started: checklist summary (no default marker, Show/Hide label). */
-.uts-checklist > summary {
-	list-style: none;
-
-	&::-webkit-details-marker {
-		display: none;
-	}
-}
-
-.uts-checklist .uts-checklist__hide,
-.uts-checklist[open] .uts-checklist__show {
-	display: none;
-}
-
-.uts-checklist[open] .uts-checklist__hide {
-	display: inline;
-}
-
 
 /* Keep the preview's slider inside the card. */
 .uts-preview .ucs-container {

@@ -109,7 +109,14 @@ const App = () => {
 	return (
 		<AppContext.Provider value={ { navigate, setDirty } }>
 			<Header page={ route.page } navigate={ navigate } />
-			<div className="wrap uts-app uts:mt-6 uts:max-w-[1280px]">
+			<div
+				className={
+					// Getting Started runs edge to edge ( full-width hero ).
+					Page && 'uts-getting-started' === route.page
+						? 'wrap uts-app uts-app--full'
+						: 'wrap uts-app uts:mt-6 uts:max-w-[1280px]'
+				}
+			>
 				{ Page ? (
 					<Page route={ route } />
 				) : (
